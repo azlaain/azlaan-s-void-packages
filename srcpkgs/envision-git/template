@@ -1,0 +1,20 @@
+# Template file for 'envision'
+
+
+#naming n stuff
+pkgname=envision-git
+version=0.0.1
+revision=1
+hostmakedepends="git meson ninja pkg-config rust cargo gettext desktop-file-utils"
+makedepends="glib-devel gtk4-devel vte3-gtk4-devel libadwaita-devel openxr-devel"
+short_desc="Envision is a graphical app that acts as an orchestrator to get a full Monado setup up and running with a few clicks."
+maintainer=" <azlaain@proton.me>"
+license="GNU AGPLv3"
+homepage="https://gitlab.com/gabmus/envision"
+build_style=meson
+distfiles="https://gitlab.com/gabmus/envision/-/archive/main/envision-main.tar.gz"
+
+do_fetch() {
+	git clone https://gitlab.com/gabmus/envision/ "$wrksrc"
+}
+
